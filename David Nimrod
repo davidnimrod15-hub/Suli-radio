@@ -1,0 +1,125 @@
+
+
+```html
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suli Rádió</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #087cf5;
+  padding: 25px;
+  font-size: 30px;
+  font-weight: bold;
+}
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+.card {
+  background: #1d2b42;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 18px;
+}
+button {
+  background: #087cf5;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin: 6px;
+  font-size: 16px;
+}
+input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 0;
+  margin: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<header>📻 SULI RÁDIÓ</header>
+
+<main>
+
+<div class="card">
+<h2>🎶 Az egész iskola rádiója!</h2>
+<p>Adás csak szünetben 🔔</p>
+</div>
+
+<div class="card">
+<h2>🏫 Osztály belépés</h2>
+
+<button onclick="belepes(1)">1. osztály</button>
+<button onclick="belepes(2)">2. osztály</button>
+<button onclick="belepes(3)">3. osztály</button>
+<button onclick="belepes(4)">4. osztály</button>
+<button onclick="belepes(5)">5. osztály</button>
+<button onclick="belepes(6)">6. osztály</button>
+<button onclick="belepes(7)">7. osztály</button>
+<button onclick="belepes(8)">8. osztály</button>
+
+<p id="uzenet"></p>
+</div>
+
+<div class="card">
+<h2>🎵 Zenét kérek</h2>
+
+<input id="zene" placeholder="Zene címe">
+<br>
+<input id="eloado" placeholder="Előadó">
+<br>
+
+<button onclick="keres()">ZENEKÉRÉS</button>
+
+<p id="eredmeny"></p>
+</div>
+
+</main>
+
+<script>
+
+function belepes(osztaly) {
+  let kod = prompt(osztaly + ". osztály belépési kódja:");
+
+  if(kod) {
+    document.getElementById("uzenet").innerText =
+    "✅ Sikeres belépés! " + osztaly + ". osztály";
+  }
+}
+
+function keres() {
+
+  let zene = document.getElementById("zene").value;
+  let eloado = document.getElementById("eloado").value;
+
+  if(!zene || !eloado) {
+    document.getElementById("eredmeny").innerText =
+    "❌ Töltsd ki mindkét mezőt!";
+    return;
+  }
+
+  document.getElementById("eredmeny").innerText =
+  "🎵 Zenekérés elküldve: " + zene + " – " + eloado;
+}
+
+</script>
+
+</body>
+</html>
+```
+
